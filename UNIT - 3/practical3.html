@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JS Functions & Scope Demo</title>
+</head>
+<body>
+
+<h1>JS Function and Scope Demo</h1>
+
+<p>Enter two numbers to add:</p>
+<input type="number" id="num1">
+<input type="number" id="num2">
+<button onclick="addNumbers()">Add</button>
+
+<p id="result"></p>
+
+<script>
+// User-defined function
+function addNumbers() {
+    const a = parseFloat(document.getElementById('num1').value);
+    const b = parseFloat(document.getElementById('num2').value);
+    
+    if(isNaN(a) || isNaN(b)){
+        document.getElementById('result').textContent = "Enter valid numbers!";
+        return;
+    }
+
+    // Demonstrating scopes
+    var sum = a + b;        // var: function scoped
+    let doubled = sum * 2;  // let: block scoped
+    const triple = sum * 3; // const: block scoped, cannot be reassigned
+
+    document.getElementById('result').innerHTML =
+        "Sum (var): " + sum + "<br>" +
+        "Doubled (let): " + doubled + "<br>" +
+        "Triple (const): " + triple;
+}
+
+// Invoking user-defined function: clicking button triggers addNumbers()
+</script>
+
+</body>
+</html>

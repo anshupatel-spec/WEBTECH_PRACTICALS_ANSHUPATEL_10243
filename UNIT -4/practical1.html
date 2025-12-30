@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DOM Manipulation Demo</title>
+</head>
+<body>
+
+<h1 id="mainTitle">DOM Manipulation Example</h1>
+
+<p class="text">This is a paragraph.</p>
+<p class="text">This is another paragraph.</p>
+
+<input type="text" id="userInput" placeholder="Type something">
+<button onclick="updateContent()">Update Content</button>
+
+<p id="output"></p>
+
+<script>
+// Using getElementById
+function updateContent() {
+    const input = document.getElementById('userInput').value;
+    
+    // Update mainTitle using getElementById
+    document.getElementById('mainTitle').innerHTML = "Hello, " + input;
+
+    // Update first paragraph using querySelector (selects first matching element)
+    document.querySelector('.text').innerHTML = "First paragraph updated: " + input;
+
+    // Update output using innerHTML
+    document.getElementById('output').innerHTML = "You typed: <strong>" + input + "</strong>";
+}
+</script>
+
+</body>
+</html>

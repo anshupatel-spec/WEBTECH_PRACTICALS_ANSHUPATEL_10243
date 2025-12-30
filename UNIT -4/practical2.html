@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Show/Hide & Toggle Classes</title>
+<style>
+.hidden {
+    display: none;
+}
+.highlight {
+    background-color: yellow;
+    color: red;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h1 id="title">JavaScript Toggle Example</h1>
+
+<button onclick="toggleParagraph()">Show/Hide Paragraph</button>
+<button onclick="toggleHighlight()">Toggle Highlight</button>
+
+<p id="para">welcome to my page.</p>
+
+<script>
+// Show/hide element
+function toggleParagraph() {
+    const para = document.getElementById('para');
+    if (para.classList.contains('hidden')) {
+        para.classList.remove('hidden');
+    } else {
+        para.classList.add('hidden');
+    }
+}
+
+// Toggle CSS class dynamically
+function toggleHighlight() {
+    const para = document.getElementById('para');
+    para.classList.toggle('highlight');
+}
+</script>
+
+</body>
+</html>

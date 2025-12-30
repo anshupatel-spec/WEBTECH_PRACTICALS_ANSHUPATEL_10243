@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JS Conditionals & Loops</title>
+</head>
+<body>
+
+<h1>JS Conditionals & Loops Demo</h1>
+
+<p>Enter a number:</p>
+<input type="number" id="num">
+<button onclick="runDemo()">Run</button>
+
+<p id="cond"></p>
+<p id="forRes"></p>
+<p id="whileRes"></p>
+<p id="doWhileRes"></p>
+
+<script>
+function runDemo() {
+    const n = parseInt(document.getElementById('num').value);
+    if(isNaN(n)){
+        document.getElementById('cond').textContent = "Enter a valid number!";
+        document.getElementById('forRes').textContent = "";
+        document.getElementById('whileRes').textContent = "";
+        document.getElementById('doWhileRes').textContent = "";
+        return;
+    }
+
+    // Conditional
+    document.getElementById('cond').textContent = 
+        n>0 ? n+" is positive" : n<0 ? n+" is negative" : "Number is zero";
+
+    // For loop
+    let f="", w="", d="", i;
+    for(i=1;i<=n;i++) f+=i+" ";
+
+    // While loop
+    i=1; while(i<=n){ w+=i+" "; i++; }
+
+    // Do-while loop
+    i=1; do{ d+=i+" "; i++; } while(i<=n);
+
+    document.getElementById('forRes').textContent = "For loop: "+f;
+    document.getElementById('whileRes').textContent = "While loop: "+w;
+    document.getElementById('doWhileRes').textContent = "Do-While loop: "+d;
+}
+</script>
+
+</body>
+</html>

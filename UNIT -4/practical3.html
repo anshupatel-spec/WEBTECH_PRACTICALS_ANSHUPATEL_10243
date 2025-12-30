@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Event Listener Short Demo</title>
+<style>
+#box { width:150px; height:150px; background:#3498db; color:white; display:flex; align-items:center; justify-content:center; cursor:pointer; margin:20px 0; }
+</style>
+</head>
+<body>
+
+<h1>Event Listener Demo</h1>
+
+<button id="add">Add Click</button>
+<button id="remove">Remove Click</button>
+
+<div id="box">Click Me</div>
+
+<input type="text" id="input" placeholder="Type something">
+<p id="msg"></p>
+
+<script>
+const box = document.getElementById('box');
+function clickBox(){ alert("Box clicked!"); }
+
+// Add/remove mouse listener
+document.getElementById('add').onclick = () => box.addEventListener('click', clickBox);
+document.getElementById('remove').onclick = () => box.removeEventListener('click', clickBox);
+
+// Keyboard event
+document.getElementById('input').addEventListener('keydown', e => {
+    document.getElementById('msg').textContent = `Key pressed: ${e.key}`;
+});
+</script>
+
+</body>
+</html>

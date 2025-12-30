@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Recipe</title>
+<style>
+/* 1. Universal selector */
+* { font-family: Arial, sans-serif; margin:0; padding:0; box-sizing:border-box; }
+
+/* 2. Element selector */
+p { line-height: 1.6; }
+
+/* 3. ID selector */
+#main-title { color: #090401; text-align: center; padding: 20px; }
+
+/* 4. Class selector */
+.ingredient { color: #27ae60; font-weight: bold; }
+
+/* 5. Descendant selector */
+section li { margin-bottom: 8px; padding: 3px; }
+
+/* 6. Group selector */
+h2, h3 { color: #73c2f7; margin-bottom: 10px; }
+
+/* 7. Attribute selector */
+li[data-type="spice"] { color: #070202; font-style: italic; }
+
+/* 8. Pseudo-class selector */
+li:hover { background-color: #ec8507; cursor: pointer; }
+
+/* Optional section styling */
+section { max-width:700px; margin:20px auto; padding:20px; border:1px solid #ccc; border-radius:8px; background:#f9f9f9; }
+footer { text-align:center; padding:15px; margin-top:20px; background:#2980b9; color:white; border-radius:0 0 8px 8px; }
+</style>
+</head>
+<body>
+
+<header>
+<h1 id="main-title">Delicious Pancake Recipe</h1>
+</header>
+
+<section id="ingredients">
+<h2>Ingredients</h2>
+<ul>
+<li class="ingredient">1 cup flour</li>
+<li class="ingredient" data-type="spice">1 tsp cinnamon</li>
+<li class="ingredient">1 cup milk</li>
+<li class="ingredient" data-type="spice">1 tsp vanilla extract</li>
+<li class="ingredient">1 egg</li>
+</ul>
+</section>
+
+<section id="instructions">
+<h2>Instructions</h2>
+<ol>
+<li>Mix flour, milk, and egg together in a bowl.</li>
+<li>Add cinnamon and vanilla extract.</li>
+<li>Heat a non-stick pan and pour batter to cook pancakes.</li>
+<li>Flip when bubbles appear and cook until golden.</li>
+<li>Serve warm with syrup or fresh fruits.</li>
+</ol>
+<h3>Tips</h3>
+<p>For fluffier pancakes, let the batter rest for 5-10 minutes before cooking.</p>
+</section>
+
+<footer>
+<p>Recipe by <span class="ingredient">ANSHU PATEL</span></p>
+</footer>
+
+</body>
+</html>

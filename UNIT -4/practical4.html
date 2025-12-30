@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DOM Element Manipulation</title>
+</head>
+<body>
+
+<h1>DOM Manipulation Demo</h1>
+
+<button onclick="addItem()">Add Item</button>
+<button onclick="removeItem()">Remove Last Item</button>
+<button onclick="modifyItem()">Modify First Item</button>
+
+<ul id="myList">
+  <li>Item 1</li>
+  <li>Item 2</li>
+</ul>
+
+<script>
+// Add a new list item
+function addItem() {
+    const ul = document.getElementById('myList');
+    const li = document.createElement('li'); // create new li element
+    li.textContent = "New Item " + (ul.children.length + 1);
+    ul.appendChild(li); // append as last child
+}
+
+// Remove the last list item
+function removeItem() {
+    const ul = document.getElementById('myList');
+    if (ul.lastChild) {
+        ul.removeChild(ul.lastChild); // remove last child
+    } else {
+        alert("No more items to remove!");
+    }
+}
+
+// Modify the first list item
+function modifyItem() {
+    const ul = document.getElementById('myList');
+    if (ul.firstChild) {
+        ul.firstChild.textContent = "Modified First Item";
+    }
+}
+</script>
+
+</body>
+</html>
